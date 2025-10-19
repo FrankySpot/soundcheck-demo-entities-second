@@ -1,0 +1,51 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: api-gateway
+  description: Api gateway.
+  annotations:
+    github.com/project-slug: FrankySpot/soundcheck-demo-entities-second
+spec:
+  owner: group:default/imaginary-goats
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: api-gateway-graphql
+  description: Graphql api gateway
+  annotations:
+    github.com/project-slug: FrankySpot/soundcheck-demo-entities-second
+  tags:
+    - backend
+    - node
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/imaginary-goats
+  system: api-gateway
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: api-gateway-cache
+  description: cache service
+  annotations:
+    github.com/project-slug: FrankySpot/soundcheck-demo-entities-second
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/imaginary-goats
+  system: api-gateway
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: api-gateway-server
+  description: server
+  annotations:
+    github.com/project-slug: FrankySpot/soundcheck-demo-entities-second
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/imaginary-goats
+  system: api-gateway
